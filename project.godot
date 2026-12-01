@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Scurry"
+run/main_scene="uid://bdol6suap18dk"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
