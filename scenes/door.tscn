@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dy8ew6difpih7"]
+
+[ext_resource type="Script" uid="uid://dghemxfom3it4" path="res://scripts/interactables/door.gd" id="1_hpvv5"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nuguv"]
+size = Vector2(40, 60)
+
+[node name="Door" type="AnimatableBody2D" unique_id=1437121739]
+z_index = 10
+collision_mask = 0
+script = ExtResource("1_hpvv5")
+slide_distance = 60.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1270820519]
+shape = SubResource("RectangleShape2D_nuguv")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=45926444]
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = 30.0
+mouse_filter = 2
+color = Color(0, 0.7137255, 0.28235295, 1)

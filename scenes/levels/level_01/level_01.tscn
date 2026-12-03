@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dqddbfm2q3gs8"]
+
+[ext_resource type="Script" uid="uid://kxv78nh6jw3m" path="res://scripts/level.gd" id="1_48asr"]
+[ext_resource type="PackedScene" uid="uid://cqt8e601l62l4" path="res://scenes/player.tscn" id="2_15mrc"]
+[ext_resource type="PackedScene" uid="uid://b5hc66py3181y" path="res://scenes/levels/level_01/screen_01.tscn" id="2_h7puh"]
+[ext_resource type="PackedScene" uid="uid://dpqnqjpl4ln4b" path="res://scenes/levels/level_01/screen_02.tscn" id="3_fi7ee"]
+
+[node name="Level01" type="Node2D" unique_id=1632691260 node_paths=PackedStringArray("reset_button")]
+script = ExtResource("1_48asr")
+reset_button = NodePath("CanvasLayer/ResetButton")
+
+[node name="BackgroundLayer" type="CanvasLayer" parent="." unique_id=43135873]
+layer = -100
+
+[node name="Visual" type="ColorRect" parent="BackgroundLayer" unique_id=1473163684]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.1148968, 0.11489681, 0.1148968, 1)
+
+[node name="Screens" type="Node2D" parent="." unique_id=333510317]
+
+[node name="Screen01" parent="Screens" unique_id=1467447732 instance=ExtResource("2_h7puh")]
+
+[node name="Screen02" parent="Screens" unique_id=229769386 instance=ExtResource("3_fi7ee")]
+position = Vector2(1920, 0)
+
+[node name="Player" parent="." unique_id=1302748702 instance=ExtResource("2_15mrc")]
+position = Vector2(243, 294)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1267807357]
+anchor_mode = 0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=607964860]
+
+[node name="ResetButton" type="Button" parent="CanvasLayer" unique_id=1028952302]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -75.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 41.0
+grow_horizontal = 0
+text = "Restart"
+metadata/_edit_use_anchors_ = true

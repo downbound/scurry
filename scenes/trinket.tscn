@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://il4d1pmw3mfn"]
+
+[ext_resource type="Script" uid="uid://bksr64pekxsq2" path="res://scripts/trinket.gd" id="1_mde5l"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nuguv"]
+size = Vector2(40, 40)
+
+[node name="Trinket" type="Area2D" unique_id=535823324]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_mde5l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1778711972]
+shape = SubResource("RectangleShape2D_nuguv")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=1296801428]
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+mouse_filter = 2
+color = Color(1, 0.3019608, 0.5803922, 1)

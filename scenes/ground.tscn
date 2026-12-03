@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://b2f0kwas3hycj"]
+
+[ext_resource type="Script" uid="uid://cf3dyrad6cj5g" path="res://scripts/ground.gd" id="1_pybca"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nuguv"]
+size = Vector2(40, 40)
+
+[node name="Ground" type="StaticBody2D" unique_id=1631564240]
+z_index = 20
+script = ExtResource("1_pybca")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=912487189]
+shape = SubResource("RectangleShape2D_nuguv")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=869657124]
+offset_right = 40.0
+offset_bottom = 40.0
+metadata/_edit_use_anchors_ = true

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://die4e5l5qegdr"]
+
+[ext_resource type="Script" uid="uid://b18b4xygve2q7" path="res://scripts/interactables/lever.gd" id="1_4kwec"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nuguv"]
+size = Vector2(60, 100)
+
+[node name="Lever" type="Area2D" unique_id=717075750]
+z_index = 20
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_4kwec")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=80354713]
+shape = SubResource("RectangleShape2D_nuguv")
+
+[node name="Visual" type="ColorRect" parent="." unique_id=1133614133]
+offset_left = -30.0
+offset_top = -50.0
+offset_right = 30.0
+offset_bottom = 50.0
+mouse_filter = 2
+color = Color(1, 0.5372549, 0, 1)

@@ -1,34 +1,23 @@
 [gd_scene format=3 uid="uid://bdol6suap18dk"]
 
-[ext_resource type="PackedScene" uid="uid://cqt8e601l62l4" path="res://scenes/player.tscn" id="1_ic3hb"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_nuguv"]
-size = Vector2(1920, 80)
+[ext_resource type="Script" uid="uid://wte3s84cvoip" path="res://scripts/screen.gd" id="1_ic3hb"]
+[ext_resource type="PackedScene" uid="uid://b2b6x7xigp0vw" path="res://scenes/hazard.tscn" id="2_gxa6b"]
 
 [node name="SceneBase" type="Node2D" unique_id=1388341609]
+script = ExtResource("1_ic3hb")
 
-[node name="Background" type="ColorRect" parent="." unique_id=1431930861]
-offset_right = 1920.0
-offset_bottom = 1080.0
+[node name="SpawnPoint" type="Marker2D" parent="." unique_id=1108399826]
+position = Vector2(859, 444)
+gizmo_extents = 0.0
+
+[node name="Exit" type="ColorRect" parent="." unique_id=1346284911]
+offset_left = 1149.0
+offset_top = 366.0
+offset_right = 1389.0
+offset_bottom = 446.0
 mouse_filter = 2
-color = Color(0.16862746, 0.16862746, 0.16862746, 1)
+color = Color(0, 0.8666667, 0, 0.30588236)
 
-[node name="Ground" type="StaticBody2D" parent="." unique_id=1753954746]
-position = Vector2(960, 1000)
-collision_mask = 0
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=1843120723]
-shape = SubResource("RectangleShape2D_nuguv")
-
-[node name="Visual" type="ColorRect" parent="Ground" unique_id=145567877]
-offset_left = -960.0
-offset_top = -40.0
-offset_right = 960.0
-offset_bottom = 40.0
-mouse_filter = 2
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1592781272]
-position = Vector2(960, 540)
-
-[node name="Player" parent="." unique_id=1302748702 instance=ExtResource("1_ic3hb")]
-position = Vector2(960, 920)
+[node name="DeathPlane" parent="." unique_id=1655965208 instance=ExtResource("2_gxa6b")]
+position = Vector2(960, 1480)
+size = Vector2(2800, 800)

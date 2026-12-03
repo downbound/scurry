@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://bqs3jbi7nhedc"]
+
+[ext_resource type="Script" uid="uid://pmuqicu132eu" path="res://scripts/platform.gd" id="1_ba0x2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nuguv"]
+size = Vector2(240, 30)
+
+[node name="Platform" type="AnimatableBody2D" unique_id=45100770]
+z_index = 20
+collision_mask = 0
+script = ExtResource("1_ba0x2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1654964660]
+shape = SubResource("RectangleShape2D_nuguv")
+
+[node name="Rail" type="Line2D" parent="." unique_id=1043030641]
+
+[node name="Visual" type="ColorRect" parent="." unique_id=939482499]
+z_index = 20
+offset_left = -120.0
+offset_top = -15.0
+offset_right = 120.0
+offset_bottom = 15.0
+mouse_filter = 2
+color = Color(0, 0.43529412, 0.28235295, 1)
