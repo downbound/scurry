@@ -1,3 +1,146 @@
 [gd_scene format=3 uid="uid://dpqnqjpl4ln4b"]
 
-[node name="Screen02" type="Node2D" unique_id=229769386]
+[ext_resource type="PackedScene" uid="uid://bdol6suap18dk" path="res://scenes/scene_base.tscn" id="1_833dr"]
+[ext_resource type="PackedScene" uid="uid://b2f0kwas3hycj" path="res://scenes/ground.tscn" id="2_p7pir"]
+[ext_resource type="PackedScene" uid="uid://bqs3jbi7nhedc" path="res://scenes/platform.tscn" id="3_p7pir"]
+[ext_resource type="PackedScene" uid="uid://dy8ew6difpih7" path="res://scenes/door.tscn" id="4_ofewa"]
+[ext_resource type="PackedScene" uid="uid://die4e5l5qegdr" path="res://scenes/lever.tscn" id="5_wesxr"]
+[ext_resource type="PackedScene" uid="uid://il4d1pmw3mfn" path="res://scenes/trinket.tscn" id="6_wesxr"]
+
+[node name="SceneBase" unique_id=1388341609 instance=ExtResource("1_833dr")]
+width = 1680.0
+current_screen_number = 2
+
+[node name="SpawnPoint" parent="." index="0" unique_id=1108399826]
+position = Vector2(-180, 330)
+
+[node name="Exit" parent="." index="1" unique_id=1346284911]
+offset_left = 1440.0
+offset_top = 460.0
+offset_right = 1680.0
+offset_bottom = 540.0
+
+[node name="Ground" parent="." index="3" unique_id=175869287 instance=ExtResource("2_p7pir")]
+position = Vector2(840, 30)
+size = Vector2(1680, 60)
+
+[node name="Ground16" parent="." index="4" unique_id=1631564240 instance=ExtResource("2_p7pir")]
+position = Vector2(180, 390)
+size = Vector2(360, 60)
+
+[node name="Platform" parent="." index="5" unique_id=45100770 instance=ExtResource("3_p7pir")]
+position = Vector2(490, 405)
+rail_offset = Vector2(-200, 600)
+
+[node name="Ground17" parent="." index="6" unique_id=208403736 instance=ExtResource("2_p7pir")]
+position = Vector2(600, 1050)
+size = Vector2(360, 60)
+
+[node name="Door" parent="." index="7" unique_id=1437121739 node_paths=PackedStringArray("controlled_by") instance=ExtResource("4_ofewa")]
+position = Vector2(760, 990)
+controlled_by = NodePath("../Lever")
+
+[node name="Door2" parent="." index="8" unique_id=113583471 node_paths=PackedStringArray("controlled_by") instance=ExtResource("4_ofewa")]
+position = Vector2(720, 990)
+controlled_by = NodePath("../Lever")
+
+[node name="Lever" parent="." index="9" unique_id=717075750 instance=ExtResource("5_wesxr")]
+position = Vector2(30, 470)
+starts_on = true
+
+[node name="Ground2" parent="." index="10" unique_id=1684202452 instance=ExtResource("2_p7pir")]
+position = Vector2(30, 550)
+size = Vector2(60, 60)
+
+[node name="Ground3" parent="." index="11" unique_id=1592319743 instance=ExtResource("2_p7pir")]
+position = Vector2(150, 500)
+size = Vector2(60, 160)
+
+[node name="Platform2" parent="." index="12" unique_id=601445203 instance=ExtResource("3_p7pir")]
+position = Vector2(904, 975)
+rail_offset = Vector2(150, -180)
+
+[node name="Ground4" parent="." index="13" unique_id=1054242957 instance=ExtResource("2_p7pir")]
+position = Vector2(1318, 1050)
+size = Vector2(240, 60)
+
+[node name="Door3" parent="." index="14" unique_id=2023978525 node_paths=PackedStringArray("controlled_by") instance=ExtResource("4_ofewa")]
+position = Vector2(1258, 990)
+controlled_by = NodePath("../Lever2")
+
+[node name="Door4" parent="." index="15" unique_id=1169386999 node_paths=PackedStringArray("controlled_by") instance=ExtResource("4_ofewa")]
+position = Vector2(1218, 990)
+controlled_by = NodePath("../Lever2")
+
+[node name="Lever2" parent="." index="16" unique_id=753329153 instance=ExtResource("5_wesxr")]
+position = Vector2(1590, 110)
+starts_on = true
+
+[node name="Ground5" parent="." index="17" unique_id=467138009 instance=ExtResource("2_p7pir")]
+position = Vector2(1650, 260)
+size = Vector2(60, 400)
+
+[node name="Ground6" parent="." index="18" unique_id=1677451621 instance=ExtResource("2_p7pir")]
+position = Vector2(1470, 140)
+size = Vector2(60, 160)
+
+[node name="Ground7" parent="." index="19" unique_id=542079754 instance=ExtResource("2_p7pir")]
+position = Vector2(1590, 190)
+size = Vector2(60, 60)
+
+[node name="Platform3" parent="." index="20" unique_id=1845874714 instance=ExtResource("3_p7pir")]
+position = Vector2(1560, 1035)
+rail_offset = Vector2(0, -360)
+
+[node name="Ground8" parent="." index="21" unique_id=823820727 instance=ExtResource("2_p7pir")]
+position = Vector2(1200, 690)
+size = Vector2(480, 60)
+
+[node name="Ground9" parent="." index="22" unique_id=864022966 instance=ExtResource("2_p7pir")]
+position = Vector2(1440, 570)
+size = Vector2(480, 60)
+
+[node name="Ground10" parent="." index="23" unique_id=200441036 instance=ExtResource("2_p7pir")]
+position = Vector2(1590, 310)
+size = Vector2(60, 60)
+
+[node name="Trinket" parent="." index="24" unique_id=535823324 instance=ExtResource("6_wesxr")]
+position = Vector2(1590, 250)
+
+[node name="Platform4" parent="." index="25" unique_id=2087650452 instance=ExtResource("3_p7pir")]
+position = Vector2(830, 375)
+rail_offset = Vector2(0, 300)
+
+[node name="Platform5" parent="." index="26" unique_id=646967863 instance=ExtResource("3_p7pir")]
+position = Vector2(1071, 555)
+rail_offset = Vector2(120, -180)
+
+[node name="Platform6" parent="." index="27" unique_id=1537648838 instance=ExtResource("3_p7pir")]
+position = Vector2(1430, 375)
+rail_offset = Vector2(-70, -80)
+
+[node name="Door5" parent="." index="28" unique_id=566323837 node_paths=PackedStringArray("controlled_by") instance=ExtResource("4_ofewa")]
+position = Vector2(1540, 250)
+controlled_by = NodePath("../Lever3")
+
+[node name="Door6" parent="." index="29" unique_id=198363881 node_paths=PackedStringArray("controlled_by") instance=ExtResource("4_ofewa")]
+position = Vector2(1500, 250)
+controlled_by = NodePath("../Lever4")
+
+[node name="Ground11" parent="." index="30" unique_id=611769143 instance=ExtResource("2_p7pir")]
+position = Vector2(1530, 190)
+size = Vector2(60, 60)
+
+[node name="Lever3" parent="." index="31" unique_id=288643719 instance=ExtResource("5_wesxr")]
+position = Vector2(1530, 110)
+
+[node name="Ground12" parent="." index="32" unique_id=488718715 instance=ExtResource("2_p7pir")]
+position = Vector2(90, 550)
+size = Vector2(60, 60)
+
+[node name="Lever4" parent="." index="33" unique_id=288554379 instance=ExtResource("5_wesxr")]
+position = Vector2(90, 470)
+
+[node name="Ground13" parent="." index="34" unique_id=759777263 instance=ExtResource("2_p7pir")]
+position = Vector2(659, 390)
+size = Vector2(60, 660)

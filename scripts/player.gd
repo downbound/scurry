@@ -17,6 +17,7 @@ var _was_on_floor: bool = false
 var _fall_start_y: float
 var spawn_position: Vector2
 var _blink_tween: Tween
+var _is_frozen: bool = false
 
 
 func _ready() -> void:
@@ -27,7 +28,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if _is_dead:
+	if _is_dead or _is_frozen:
 		return
 	if not is_on_floor():
 		velocity.x = 0.0
@@ -81,7 +82,7 @@ func respawn() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if _is_dead:
+	if _is_dead or _is_frozen:
 		return
 	if event.is_action_pressed("walk_to"):
 		_target = get_global_mouse_position().x
@@ -123,3 +124,14 @@ func _try_step_up(delta: float) -> void:
 func _carry_target(delta: float) -> void:
 	if is_on_floor():
 		_target += get_platform_velocity().x * delta
+
+# Geler, c'est trois gestes indissociables : on s'arrête, on oublie l'ordre en
+# cours — sinon le personnage repart tout seul au dégel — et on devient sourd.
+func freeze() -> void:
+	_is_frozen = true
+	velocity = Vector2.ZERO
+	_target = global_position.x
+
+
+func unfreeze() -> void:
+	_is_frozen = false

@@ -11,6 +11,7 @@
 size = Vector2(180, 30)
 
 [node name="SceneBase" unique_id=1388341609 instance=ExtResource("1_5xmcf")]
+current_screen_number = 1
 
 [node name="SpawnPoint" parent="." index="0" unique_id=1108399826]
 position = Vector2(180, -20)

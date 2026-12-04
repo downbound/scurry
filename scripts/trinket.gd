@@ -24,10 +24,16 @@ func _on_body_entered(_body: Node2D) -> void:
 func reset() -> void:
 	is_in_pocket = false
 	if is_validated:
-		# Déjà acquis : il reste en fantôme, mais ne se ramasse plus.
+		# Déjà acquis : il reste en fantôme.
 		modulate.a = ghost_alpha
 		_visual.color = Color.AQUA
-		set_deferred("monitoring", false)
 	else:
 		modulate.a = 1.0
 		set_deferred("monitoring", true)
+
+## Acquis pour de bon : on a quitté l'écran avec.
+func validate() -> void:
+	if not is_in_pocket:
+		return
+	is_in_pocket = false
+	is_validated = true

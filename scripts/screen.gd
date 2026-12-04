@@ -18,3 +18,7 @@ func get_exit_x() -> float:
 ## Le rectangle à atteindre, en coordonnées globales.
 func get_exit_rect() -> Rect2:
 	return Rect2(_exit.global_position, _exit.size)
+
+## Affiche ou masque le rectangle de sortie. C'est le niveau qui décide.
+func set_exit_visible(value: bool) -> void:
+	_exit.visible = value
